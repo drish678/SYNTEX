@@ -1,6 +1,7 @@
 # Frontend
 frontend/node_modules/
 frontend/dist/
+static/
 *.local
 
 # Backend
@@ -10,6 +11,11 @@ backend/**/__pycache__/
 backend/*.pyc
 backend/data.json
 backend/data.tmp
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
 
 # OS / editor
 .DS_Store

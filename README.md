@@ -8,10 +8,31 @@ Originally designed in Figma ([SYNTEX App Interface Design](https://www.figma.co
 
 - `frontend/` — React + Vite + TypeScript UI (the Figma export, wired to the backend)
 - `backend/` — FastAPI service (JSON-file persistence, single local profile)
+- `SyntexiOS/` — native SwiftUI iOS app for running SYNTEX in Xcode and the iPhone Simulator
 
-## Running it
+## Running the iOS app
 
-**Backend** (from `backend/`):
+Open this file in Xcode:
+
+```
+SYNTEX/SyntexiOS/SyntexiOS.xcodeproj
+```
+
+Then choose an iPhone simulator from the run destination menu and press Run. The iOS app is implemented in SwiftUI and stores its data locally on the simulator/device; it does not need the FastAPI backend running.
+
+## Running the web app
+
+**App mode** (recommended, from this folder):
+
+```
+python3 run_app.py
+```
+
+This installs backend/frontend dependencies if needed, builds the React app, serves it from FastAPI, and opens `http://localhost:8000`. It requires Python 3 and Node.js 20 or newer.
+
+**Development mode** still uses two terminals.
+
+Backend (from `backend/`):
 
 ```
 python3 -m venv .venv
@@ -20,7 +41,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-**Frontend** (from `frontend/`):
+Frontend (from `frontend/`):
 
 ```
 npm install

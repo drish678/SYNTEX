@@ -50,14 +50,26 @@ _ROOT = Path(__file__).resolve().parents[2]
 _STATIC = _ROOT / "static"
 
 
-@app.get("/")
-def spa_index():
+def _spa_index_or_service_info():
     index = _STATIC / "index.html"
     if index.is_file():
         return FileResponse(index)
     return {"service": "syntex", "docs": "/docs", "health": "/health"}
 
 
+@app.get("/")
+def spa_index():
+    return _spa_index_or_service_info()
+
+
 _assets = _STATIC / "assets"
 if _assets.is_dir():
     app.mount("/assets", StaticFiles(directory=_assets), name="assets")
+
+
+@app.get("/{path:path}")
+def spa_fallback(path: str):
+    static_file = _STATIC / path
+    if static_file.is_file():
+        return FileResponse(static_file)
+    return _spa_index_or_service_info()
